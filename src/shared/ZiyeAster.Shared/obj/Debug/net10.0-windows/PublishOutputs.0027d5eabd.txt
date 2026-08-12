@@ -1,0 +1,3 @@
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\_shared_test\ZiyeAster.Shared.dll
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\_shared_test\ZiyeAster.Shared.deps.json
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\_shared_test\ZiyeAster.Shared.pdb

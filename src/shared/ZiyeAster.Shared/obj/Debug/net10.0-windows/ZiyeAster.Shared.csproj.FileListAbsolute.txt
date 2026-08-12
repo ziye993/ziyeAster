@@ -1,0 +1,13 @@
+C:\Users\ziye993\Desktop\workshop\ziyeAster\src\shared\ZiyeAster.Shared\obj\Debug\net10.0-windows\ZiyeAster.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ziye993\Desktop\workshop\ziyeAster\src\shared\ZiyeAster.Shared\obj\Debug\net10.0-windows\ZiyeAster.Shared.AssemblyInfoInputs.cache
+C:\Users\ziye993\Desktop\workshop\ziyeAster\src\shared\ZiyeAster.Shared\obj\Debug\net10.0-windows\ZiyeAster.Shared.AssemblyInfo.cs
+C:\Users\ziye993\Desktop\workshop\ziyeAster\src\shared\ZiyeAster.Shared\obj\Debug\net10.0-windows\ZiyeAster.Shared.csproj.CoreCompileInputs.cache
+C:\Users\ziye993\Desktop\workshop\ziyeAster\src\shared\ZiyeAster.Shared\bin\Debug\net10.0-windows\ZiyeAster.Shared.deps.json
+C:\Users\ziye993\Desktop\workshop\ziyeAster\src\shared\ZiyeAster.Shared\bin\Debug\net10.0-windows\ZiyeAster.Shared.dll
+C:\Users\ziye993\Desktop\workshop\ziyeAster\src\shared\ZiyeAster.Shared\bin\Debug\net10.0-windows\ZiyeAster.Shared.pdb
+C:\Users\ziye993\Desktop\workshop\ziyeAster\src\shared\ZiyeAster.Shared\obj\Debug\net10.0-windows\ZiyeAster.Shared.dll
+C:\Users\ziye993\Desktop\workshop\ziyeAster\src\shared\ZiyeAster.Shared\obj\Debug\net10.0-windows\refint\ZiyeAster.Shared.dll
+C:\Users\ziye993\Desktop\workshop\ziyeAster\src\shared\ZiyeAster.Shared\obj\Debug\net10.0-windows\ZiyeAster.Shared.pdb
+C:\Users\ziye993\Desktop\workshop\ziyeAster\src\shared\ZiyeAster.Shared\obj\Debug\net10.0-windows\ref\ZiyeAster.Shared.dll
+c:\Users\ziye993\Desktop\workshop\ziyeAster\src\shared\ZiyeAster.Shared\obj\Debug\net10.0-windows\ZiyeAster.Shared.csproj.AssemblyReference.cache
+c:\Users\ziye993\Desktop\workshop\ziyeAster\src\shared\ZiyeAster.Shared\obj\Debug\net10.0-windows\ZiyeAster.Shared.sourcelink.json

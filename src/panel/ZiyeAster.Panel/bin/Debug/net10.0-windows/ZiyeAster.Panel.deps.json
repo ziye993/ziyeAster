@@ -1,0 +1,63 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "ZiyeAster.Panel/1.0.0": {
+        "dependencies": {
+          "System.ServiceProcess.ServiceController": "9.0.8",
+          "ZiyeAster.Shared": "1.0.0"
+        },
+        "runtime": {
+          "ZiyeAster.Panel.dll": {}
+        }
+      },
+      "System.ServiceProcess.ServiceController/9.0.8": {
+        "runtime": {
+          "lib/net9.0/System.ServiceProcess.ServiceController.dll": {
+            "assemblyVersion": "9.0.0.8",
+            "fileVersion": "9.0.825.36511"
+          }
+        },
+        "runtimeTargets": {
+          "runtimes/win/lib/net9.0/System.ServiceProcess.ServiceController.dll": {
+            "rid": "win",
+            "assetType": "runtime",
+            "assemblyVersion": "9.0.0.8",
+            "fileVersion": "9.0.825.36511"
+          }
+        }
+      },
+      "ZiyeAster.Shared/1.0.0": {
+        "runtime": {
+          "ZiyeAster.Shared.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "ZiyeAster.Panel/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "System.ServiceProcess.ServiceController/9.0.8": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ze4X8bOF6tVAVZM3ogiBr8ZgcD8Zs25H93zEyne739ZRva/q8sVjuWwP0B8kwWEq7XUVRDOz+X3RP5/o36hfJw==",
+      "path": "system.serviceprocess.servicecontroller/9.0.8",
+      "hashPath": "system.serviceprocess.servicecontroller.9.0.8.nupkg.sha512"
+    },
+    "ZiyeAster.Shared/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,0 +1,8 @@
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service\ZiyeAster.SeatAgent.exe
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service\ZiyeAster.SeatAgent.dll
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service\ZiyeAster.SeatAgent.deps.json
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service\ZiyeAster.SeatAgent.runtimeconfig.json
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service\ZiyeAster.SeatAgent.pdb
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service\System.Security.Cryptography.ProtectedData.dll
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service\ZiyeAster.Shared.dll
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service\ZiyeAster.Shared.pdb

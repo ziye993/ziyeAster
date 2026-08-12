@@ -1,0 +1,2 @@
+c:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\safety\ZiyeAster.SafetyWatchdog.pdb
+c:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\safety\ZiyeAster.SafetyWatchdog.exe

@@ -1,0 +1,7 @@
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service_stage\ZiyeAster.SeatAgent.exe
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service_stage\ZiyeAster.SeatAgent.dll
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service_stage\ZiyeAster.SeatAgent.deps.json
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service_stage\ZiyeAster.SeatAgent.runtimeconfig.json
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service_stage\ZiyeAster.SeatAgent.pdb
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service_stage\ZiyeAster.Shared.dll
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service_stage\ZiyeAster.Shared.pdb

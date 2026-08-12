@@ -1,0 +1,15 @@
+c:\Users\ziye993\Desktop\workshop\ziyeAster\src\display\ZiyeAster.DisplayHost\bin\Debug\net10.0-windows\ZiyeAster.DisplayHost.exe
+c:\Users\ziye993\Desktop\workshop\ziyeAster\src\display\ZiyeAster.DisplayHost\bin\Debug\net10.0-windows\ZiyeAster.DisplayHost.deps.json
+c:\Users\ziye993\Desktop\workshop\ziyeAster\src\display\ZiyeAster.DisplayHost\bin\Debug\net10.0-windows\ZiyeAster.DisplayHost.runtimeconfig.json
+c:\Users\ziye993\Desktop\workshop\ziyeAster\src\display\ZiyeAster.DisplayHost\bin\Debug\net10.0-windows\ZiyeAster.DisplayHost.dll
+c:\Users\ziye993\Desktop\workshop\ziyeAster\src\display\ZiyeAster.DisplayHost\bin\Debug\net10.0-windows\ZiyeAster.DisplayHost.pdb
+c:\Users\ziye993\Desktop\workshop\ziyeAster\src\display\ZiyeAster.DisplayHost\obj\Debug\net10.0-windows\ZiyeAster.DisplayHost.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\ziye993\Desktop\workshop\ziyeAster\src\display\ZiyeAster.DisplayHost\obj\Debug\net10.0-windows\ZiyeAster.DisplayHost.AssemblyInfoInputs.cache
+c:\Users\ziye993\Desktop\workshop\ziyeAster\src\display\ZiyeAster.DisplayHost\obj\Debug\net10.0-windows\ZiyeAster.DisplayHost.AssemblyInfo.cs
+c:\Users\ziye993\Desktop\workshop\ziyeAster\src\display\ZiyeAster.DisplayHost\obj\Debug\net10.0-windows\ZiyeAster.DisplayHost.csproj.CoreCompileInputs.cache
+c:\Users\ziye993\Desktop\workshop\ziyeAster\src\display\ZiyeAster.DisplayHost\obj\Debug\net10.0-windows\ZiyeAster.DisplayHost.sourcelink.json
+c:\Users\ziye993\Desktop\workshop\ziyeAster\src\display\ZiyeAster.DisplayHost\obj\Debug\net10.0-windows\ZiyeAster.DisplayHost.dll
+c:\Users\ziye993\Desktop\workshop\ziyeAster\src\display\ZiyeAster.DisplayHost\obj\Debug\net10.0-windows\refint\ZiyeAster.DisplayHost.dll
+c:\Users\ziye993\Desktop\workshop\ziyeAster\src\display\ZiyeAster.DisplayHost\obj\Debug\net10.0-windows\ZiyeAster.DisplayHost.pdb
+c:\Users\ziye993\Desktop\workshop\ziyeAster\src\display\ZiyeAster.DisplayHost\obj\Debug\net10.0-windows\ZiyeAster.DisplayHost.genruntimeconfig.cache
+c:\Users\ziye993\Desktop\workshop\ziyeAster\src\display\ZiyeAster.DisplayHost\obj\Debug\net10.0-windows\ref\ZiyeAster.DisplayHost.dll

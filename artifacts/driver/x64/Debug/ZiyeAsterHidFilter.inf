@@ -1,0 +1,58 @@
+; ZiyeAsterHidFilter.inf - Keyboard/Mouse class UpperFilter (test-sign)
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %ManufacturerName%
+DriverVer   = 08/12/2026,0.3.0.0
+CatalogFile = ZiyeAsterHidFilter.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+ZiyeAsterHidFilter.sys = 1,,
+
+[DefaultInstall.NTamd64]
+CopyFiles = ZiyeAster_CopyFiles
+AddReg    = ZiyeAster_AddFilters
+
+[DefaultInstall.NTamd64.Services]
+AddService = ZiyeAsterHidFilter,,ZiyeAster_Service
+
+[DefaultInstall.NTamd64.Wdf]
+KmdfService = ZiyeAsterHidFilter, ZiyeAster_KmdfService
+
+[ZiyeAster_CopyFiles]
+ZiyeAsterHidFilter.sys
+
+; Prefer scripts\Sign-And-Install-Driver.ps1 / Fix-UpperFilters-Order.ps1.
+; Filter MUST be listed BEFORE kbdclass/mouclass or CONNECT is never hooked.
+; 0x00010000 = replace (not append). Assumes stock class filters only.
+[ZiyeAster_AddFilters]
+HKLM,System\CurrentControlSet\Control\Class\{4D36E96B-E325-11CE-BFC1-08002BE10318},UpperFilters,0x00010000,ZiyeAsterHidFilter,kbdclass
+HKLM,System\CurrentControlSet\Control\Class\{4D36E96F-E325-11CE-BFC1-08002BE10318},UpperFilters,0x00010000,ZiyeAsterHidFilter,mouclass
+
+[ZiyeAster_Service]
+DisplayName    = %ServiceDesc%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\ZiyeAsterHidFilter.sys
+AddReg         = ZiyeAster_Service_AddReg
+
+[ZiyeAster_Service_AddReg]
+HKR,Parameters\Wdf,KmdfLibraryVersion,0x00000000,1.35
+
+[ZiyeAster_KmdfService]
+KmdfLibraryVersion = 1.35
+
+[Strings]
+ManufacturerName = "ZiyeAster"
+DiskName         = "ZiyeAster Driver Disk"
+ServiceDesc      = "ZiyeAster HID Seat Filter Service"

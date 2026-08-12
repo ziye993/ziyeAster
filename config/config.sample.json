@@ -1,0 +1,12 @@
+{
+  "seat1": {
+    "userName": "ziye993",
+    "displayDeviceName": "\\\\.\\DISPLAY1"
+  },
+  "seat2": {
+    "userName": "zwd",
+    "displayDeviceName": "\\\\.\\DISPLAY2"
+  },
+  "devices": [],
+  "autoEnableOnLogon": false
+}

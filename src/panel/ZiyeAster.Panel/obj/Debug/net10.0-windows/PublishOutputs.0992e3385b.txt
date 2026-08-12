@@ -1,0 +1,9 @@
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\panel\ZiyeAster.Panel.exe
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\panel\ZiyeAster.Panel.dll
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\panel\ZiyeAster.Panel.deps.json
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\panel\ZiyeAster.Panel.runtimeconfig.json
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\panel\ZiyeAster.Panel.pdb
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\panel\System.ServiceProcess.ServiceController.dll
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\panel\runtimes\win\lib\net9.0\System.ServiceProcess.ServiceController.dll
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\panel\ZiyeAster.Shared.dll
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\panel\ZiyeAster.Shared.pdb

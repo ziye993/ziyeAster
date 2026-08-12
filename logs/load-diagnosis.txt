@@ -1,0 +1,137 @@
+﻿2026-08-12 00:01:22 ===== Sign-And-Install begin InstallFilter=False =====
+2026-08-12 00:01:22 testsigning currently: True
+2026-08-12 00:01:22 DeviceGuard VBS=2 CI=2
+2026-08-12 00:01:22 Signed SYS OK
+2026-08-12 00:01:22 Authenticode Status=Valid Subject=CN=ZiyeAster Test
+2026-08-12 00:01:22 Signed CAT OK
+2026-08-12 00:04:33 ===== Sign-And-Install begin InstallFilter=True =====
+2026-08-12 00:04:34 testsigning currently: True
+2026-08-12 00:04:34 DeviceGuard VBS=2 CI=2
+2026-08-12 00:04:34 Signed SYS OK
+2026-08-12 00:04:34 Authenticode Status=Valid Subject=CN=ZiyeAster Test
+2026-08-12 00:04:34 Signed CAT OK
+2026-08-12 00:04:34 Copied SYS to C:\Windows\System32\drivers\ZiyeAsterHidFilter.sys
+2026-08-12 00:04:34 KMDF bind OK: KmdfLibraryVersion=1.33 WdfMajor/Minor set
+2026-08-12 00:04:34 Smoke test: sc start ZiyeAsterHidFilter (NO UpperFilters yet)
+2026-08-12 00:04:34 sc start output: [SC] StartService FAILED 87: |  | The parameter is incorrect. |  | 
+2026-08-12 00:04:35 Service status after start: Stopped
+2026-08-12 00:04:35 SMOKE START FAILED. NOT writing UpperFilters (prevents brick).
+2026-08-12 00:07:50 ===== Sign-And-Install begin InstallFilter=True =====
+2026-08-12 00:07:51 testsigning currently: True
+2026-08-12 00:07:51 DeviceGuard VBS=2 CI=2
+2026-08-12 00:07:51 Signed SYS OK
+2026-08-12 00:07:51 Authenticode Status=Valid Subject=CN=ZiyeAster Test
+2026-08-12 00:07:51 Signed CAT OK
+2026-08-12 00:07:51 Copied SYS to C:\Windows\System32\drivers\ZiyeAsterHidFilter.sys
+2026-08-12 00:07:52 KMDF bind OK: KmdfLibraryVersion=1.35 WdfMajor/Minor set
+2026-08-12 00:07:52 Smoke test: sc start ZiyeAsterHidFilter (NO UpperFilters yet)
+2026-08-12 00:12:22 ===== Sign-And-Install begin InstallFilter=True =====
+2026-08-12 00:12:22 testsigning currently: True
+2026-08-12 00:12:22 DeviceGuard VBS=2 CI=2
+2026-08-12 00:12:22 Signed SYS OK
+2026-08-12 00:12:22 Authenticode Status=Valid Subject=CN=ZiyeAster Test
+2026-08-12 00:12:22 Signed CAT OK
+2026-08-12 00:15:30 ===== Sign-And-Install begin InstallFilter=True =====
+2026-08-12 00:15:30 testsigning currently: True
+2026-08-12 00:15:30 DeviceGuard VBS=2 CI=2
+2026-08-12 00:15:30 Signed SYS OK
+2026-08-12 00:15:30 Authenticode Status=Valid Subject=CN=ZiyeAster Test
+2026-08-12 00:15:31 Signed CAT OK
+2026-08-12 00:15:31 Copied SYS to C:\Windows\System32\drivers\ZiyeAsterHidFilter.sys
+2026-08-12 00:15:31 KMDF bind OK: KmdfLibraryVersion=1.35 WdfMajor/Minor set
+2026-08-12 00:15:31 Smoke test: sc start ZiyeAsterHidFilter (NO UpperFilters yet)
+2026-08-12 00:15:31 sc start output:  | SERVICE_NAME: ZiyeAsterHidFilter  |         TYPE               : 1  KERNEL_DRIVER   |         STATE              : 4  RUNNING  |                                 (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN) |         WIN32_EXIT_CODE    : 0  (0x0) |         SERVICE_EXIT_CODE  : 0  (0x0) |         CHECKPOINT         : 0x0 |         WAIT_HINT          : 0x0 |         PID                : 0 |         FLAGS              :  |  | 
+2026-08-12 00:15:32 Service status after start: Running
+2026-08-12 00:15:32 Appended ZiyeAsterHidFilter on {4D36E96B-E325-11CE-BFC1-08002BE10318} (was: kbdclass)
+2026-08-12 00:15:32 Appended ZiyeAsterHidFilter on {4D36E96F-E325-11CE-BFC1-08002BE10318} (was: mouclass)
+2026-08-12 00:15:32 UpperFilters installed after successful smoke start.
+2026-08-12 11:05:12 ===== Sign-And-Install begin InstallFilter=True =====
+2026-08-12 11:05:12 testsigning currently: True
+2026-08-12 11:05:12 DeviceGuard VBS=2 CI=2
+2026-08-12 11:05:13 Created test cert: B95B24323BE84F715D13EE4288A39DA8E1A4AF36
+2026-08-12 11:05:13 Installed cert into LocalMachine\Root
+2026-08-12 11:05:13 Installed cert into LocalMachine\TrustedPublisher
+2026-08-12 11:05:13 Signed SYS OK
+2026-08-12 11:05:13 Authenticode Status=Valid Subject=CN=ZiyeAster Test
+2026-08-12 11:05:13 Signed CAT OK
+2026-08-12 11:05:13 Copied SYS to C:\Windows\System32\drivers\ZiyeAsterHidFilter.sys
+2026-08-12 11:05:13 KMDF bind OK: KmdfLibraryVersion=1.35 WdfMajor/Minor set
+2026-08-12 11:05:13 Smoke test: sc start ZiyeAsterHidFilter (NO UpperFilters yet)
+2026-08-12 11:05:13 sc start output:  | SERVICE_NAME: ZiyeAsterHidFilter  |         TYPE               : 1  KERNEL_DRIVER   |         STATE              : 4  RUNNING  |                                 (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN) |         WIN32_EXIT_CODE    : 0  (0x0) |         SERVICE_EXIT_CODE  : 0  (0x0) |         CHECKPOINT         : 0x0 |         WAIT_HINT          : 0x0 |         PID                : 0 |         FLAGS              :  |  | 
+2026-08-12 11:05:14 Service status after start: Running
+2026-08-12 11:05:14 Appended ZiyeAsterHidFilter on {4D36E96B-E325-11CE-BFC1-08002BE10318} (was: kbdclass)
+2026-08-12 11:05:14 Appended ZiyeAsterHidFilter on {4D36E96F-E325-11CE-BFC1-08002BE10318} (was: mouclass)
+2026-08-12 11:05:14 UpperFilters installed after successful smoke start.
+2026-08-12 11:12:48 ===== Sign-And-Install begin InstallFilter=False =====
+2026-08-12 11:12:48 testsigning currently: True
+2026-08-12 11:12:48 DeviceGuard VBS=2 CI=2
+2026-08-12 11:12:48 Signed SYS OK
+2026-08-12 11:12:48 Authenticode Status=Valid Subject=CN=ZiyeAster Test
+2026-08-12 11:12:48 Signed CAT OK
+2026-08-12 11:13:45 ===== Sign-And-Install begin InstallFilter=False =====
+2026-08-12 11:13:45 testsigning currently: True
+2026-08-12 11:13:45 DeviceGuard VBS=2 CI=2
+2026-08-12 11:13:45 Signed SYS OK
+2026-08-12 11:13:45 Authenticode Status=Valid Subject=CN=ZiyeAster Test
+2026-08-12 11:13:46 Signed CAT OK
+2026-08-12 14:10:22 ===== Sign-And-Install begin InstallFilter=False =====
+2026-08-12 14:10:22 testsigning currently: True
+2026-08-12 14:10:22 DeviceGuard VBS=2 CI=2
+2026-08-12 14:10:22 Signed SYS OK
+2026-08-12 14:10:22 Authenticode Status=Valid Subject=CN=ZiyeAster Test
+2026-08-12 14:10:22 Signed CAT OK
+2026-08-12 14:14:55 ===== Sign-And-Install begin InstallFilter=False =====
+2026-08-12 14:14:55 testsigning currently: True
+2026-08-12 14:14:56 DeviceGuard VBS=2 CI=2
+2026-08-12 14:14:56 Signed SYS OK
+2026-08-12 14:14:56 Authenticode Status=Valid Subject=CN=ZiyeAster Test
+2026-08-12 14:14:56 Signed CAT OK
+2026-08-12 15:08:19 ===== Sign-And-Install begin InstallFilter=True =====
+2026-08-12 15:08:19 testsigning currently: True
+2026-08-12 15:08:19 DeviceGuard VBS=2 CI=2
+2026-08-12 15:08:19 Signed SYS OK
+2026-08-12 15:08:19 Authenticode Status=Valid Subject=CN=ZiyeAster Test
+2026-08-12 15:08:19 Signed CAT OK
+2026-08-12 15:11:51 ===== Sign-And-Install begin InstallFilter=True =====
+2026-08-12 15:11:51 testsigning currently: True
+2026-08-12 15:11:51 DeviceGuard VBS=2 CI=2
+2026-08-12 15:11:51 Signed SYS OK
+2026-08-12 15:11:51 Authenticode Status=Valid Subject=CN=ZiyeAster Test
+2026-08-12 15:11:51 Signed CAT OK
+2026-08-12 15:11:51 Live SYS locked — scheduling PendingFileRename: C:\Windows\System32\drivers\ZiyeAsterHidFilter.sys.new -> C:\Windows\System32\drivers\ZiyeAsterHidFilter.sys
+2026-08-12 15:13:35 ===== Sign-And-Install begin InstallFilter=True =====
+2026-08-12 15:13:35 testsigning currently: True
+2026-08-12 15:13:35 DeviceGuard VBS=2 CI=2
+2026-08-12 15:13:35 Signed SYS OK
+2026-08-12 15:13:35 Authenticode Status=Valid Subject=CN=ZiyeAster Test
+2026-08-12 15:13:35 Signed CAT OK
+2026-08-12 15:13:35 Live SYS locked — scheduling PendingFileRename: C:\Windows\System32\drivers\ZiyeAsterHidFilter.sys.new -> C:\Windows\System32\drivers\ZiyeAsterHidFilter.sys
+2026-08-12 15:13:35 KMDF bind OK: KmdfLibraryVersion=1.35 WdfMajor/Minor set
+2026-08-12 15:13:35 UpperFilters already present — skip smoke stop/delete (would disrupt input).
+2026-08-12 15:13:35 UpperFilters OK on {4D36E96B-E325-11CE-BFC1-08002BE10318} : [ZiyeAsterHidFilter,kbdclass]
+2026-08-12 15:13:35 UpperFilters OK on {4D36E96F-E325-11CE-BFC1-08002BE10318} : [ZiyeAsterHidFilter,mouclass]
+2026-08-12 15:13:35 UpperFilters installed (filter BEFORE kbdclass/mouclass). pendingRebootFile=True
+2026-08-12 15:17:39 ===== Sign-And-Install begin InstallFilter=True =====
+2026-08-12 15:17:39 testsigning currently: True
+2026-08-12 15:17:39 DeviceGuard VBS=2 CI=2
+2026-08-12 15:17:39 Signed SYS OK
+2026-08-12 15:17:39 Authenticode Status=Valid Subject=CN=ZiyeAster Test
+2026-08-12 15:17:39 Signed CAT OK
+2026-08-12 15:17:39 Copied SYS to C:\Windows\System32\drivers\ZiyeAsterHidFilter.sys (live replace OK)
+2026-08-12 15:17:39 KMDF bind OK: KmdfLibraryVersion=1.35 WdfMajor/Minor set
+2026-08-12 15:17:39 UpperFilters already present — skip smoke stop/delete (would disrupt input).
+2026-08-12 15:17:39 UpperFilters OK on {4D36E96B-E325-11CE-BFC1-08002BE10318} : [ZiyeAsterHidFilter,kbdclass]
+2026-08-12 15:17:39 UpperFilters OK on {4D36E96F-E325-11CE-BFC1-08002BE10318} : [ZiyeAsterHidFilter,mouclass]
+2026-08-12 15:17:39 UpperFilters installed (filter BEFORE kbdclass/mouclass). pendingRebootFile=False
+2026-08-12 15:39:46 ===== Sign-And-Install begin InstallFilter=True =====
+2026-08-12 15:39:46 testsigning currently: True
+2026-08-12 15:39:46 DeviceGuard VBS=2 CI=2
+2026-08-12 15:39:46 Signed SYS OK
+2026-08-12 15:39:46 Authenticode Status=Valid Subject=CN=ZiyeAster Test
+2026-08-12 15:39:46 Signed CAT OK
+2026-08-12 15:39:46 Live SYS locked — scheduling PendingFileRename: C:\Windows\System32\drivers\ZiyeAsterHidFilter.sys.new -> C:\Windows\System32\drivers\ZiyeAsterHidFilter.sys
+2026-08-12 15:39:46 KMDF bind OK: KmdfLibraryVersion=1.35 WdfMajor/Minor set
+2026-08-12 15:39:46 UpperFilters already present — skip smoke stop/delete (would disrupt input).
+2026-08-12 15:39:46 UpperFilters OK on {4D36E96B-E325-11CE-BFC1-08002BE10318} : [ZiyeAsterHidFilter,kbdclass]
+2026-08-12 15:39:46 UpperFilters OK on {4D36E96F-E325-11CE-BFC1-08002BE10318} : [ZiyeAsterHidFilter,mouclass]
+2026-08-12 15:39:46 UpperFilters installed (filter BEFORE kbdclass/mouclass). pendingRebootFile=True

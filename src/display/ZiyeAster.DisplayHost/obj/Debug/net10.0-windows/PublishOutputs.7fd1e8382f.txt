@@ -1,0 +1,5 @@
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service\ZiyeAster.DisplayHost.exe
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service\ZiyeAster.DisplayHost.dll
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service\ZiyeAster.DisplayHost.deps.json
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service\ZiyeAster.DisplayHost.runtimeconfig.json
+C:\Users\ziye993\Desktop\workshop\ziyeAster\artifacts\service\ZiyeAster.DisplayHost.pdb
