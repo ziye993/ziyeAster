@@ -1,6 +1,7 @@
 using ZiyeAster.Shared;
 using ZiyeAster.Shared.Driver;
 using ZiyeAster.Shared.Ipc;
+using ZiyeAster.Service.Display;
 
 namespace ZiyeAster.Service;
 
@@ -13,6 +14,7 @@ public sealed class MultiseatOrchestrator
     private bool _enabled;
     private CancellationTokenSource? _relayCts;
     private Task? _relayTask;
+    private ISeatDisplayBackend? _displayBackend;
 
     public MultiseatOrchestrator(ILogger<MultiseatOrchestrator> logger, SeatSessionManager sessions)
     {
@@ -37,13 +39,20 @@ public sealed class MultiseatOrchestrator
             }
         }
 
+        var displayHealth = _displayBackend?.GetHealth();
+        var message = _enabled
+            ? (string.IsNullOrWhiteSpace(displayHealth)
+                ? "双坐席已启用（键鼠隔离 + 副屏）"
+                : $"双坐席已启用（键鼠隔离 + {displayHealth}）")
+            : "未启用（驱动透传）";
+
         return new ServiceStatus
         {
             Enabled = _enabled,
             DriverPresent = driverPresent,
             DriverVersion = version,
             Seat2SessionId = _sessions.Seat2SessionId,
-            Message = _enabled ? "双坐席已启用（键鼠隔离 + 副屏）" : "未启用（驱动透传）"
+            Message = message
         };
     }
 
@@ -85,38 +94,43 @@ public sealed class MultiseatOrchestrator
             ApplyPolicy(config, enabled: true);
             StartRelay();
 
-            string displayMsg;
-            if (config.DisplayMode == SeatDisplayMode.Rdp)
-            {
-                var display = _sessions.StartSeat2Display(config, seat2Password);
-                if (!display.Ok)
-                {
-                    _logger.LogWarning("Seat2 RDP display not started: {Message}", display.Message);
-                    // Keep input isolation even if display host fails; surface message in status.
-                    _enabled = true;
-                    var status = GetStatus();
-                    status.Message = $"键鼠已启用，但 RDP 副屏失败：{display.Message}";
-                    return status;
-                }
+            StopDisplayBackend();
+            var backend = SeatDisplayBackendFactory.Create(config.DisplayMode, _sessions, _logger);
+            _displayBackend = backend;
 
-                displayMsg = display.Message;
-            }
-            else
+            var seat2SessionId = _sessions.Seat2SessionId
+                ?? throw new InvalidOperationException("座位 2 会话 ID 无效。");
+
+            var display = backend.Start(config, seat2SessionId, seat2Password);
+            if (!display.Ok &&
+                config.DisplayMode == SeatDisplayMode.GpuDirect &&
+                config.GpuDirect.AllowFallbackToRdp)
             {
-                // GpuDirect: keep RDP code path unused until implemented.
-                _sessions.StopSeat2Display();
-                displayMsg = "GPU直输模式（显示通路待实现，当前仅键鼠隔离）";
-                _logger.LogInformation("Seat2 display mode=GpuDirect; RDP DisplayHost not started");
+                _logger.LogWarning(
+                    "GpuDirect display failed ({Message}); falling back to RDP because AllowFallbackToRdp=true",
+                    display.Message);
+                backend.Stop();
+                backend = new RdpDisplayBackend(_sessions, _logger);
+                _displayBackend = backend;
+                display = backend.Start(config, seat2SessionId, seat2Password);
             }
 
             _enabled = true;
+            if (!display.Ok)
+            {
+                _logger.LogWarning("Seat2 display not started: {Message}", display.Message);
+                var status = GetStatus();
+                status.Message = $"键鼠已启用，但显示未绑定：{display.Message}";
+                return status;
+            }
+
             _logger.LogInformation(
                 "Multiseat enabled. Mode={Mode}. Seat2 session={SessionId}. {Display}",
                 config.DisplayMode,
-                _sessions.Seat2SessionId,
-                displayMsg);
+                seat2SessionId,
+                display.Message);
             var ok = GetStatus();
-            ok.Message = $"双坐席已启用（键鼠隔离 + {displayMsg}）";
+            ok.Message = $"双坐席已启用（键鼠隔离 + {display.Message}）";
             return ok;
         }
     }
@@ -125,6 +139,8 @@ public sealed class MultiseatOrchestrator
     {
         lock (_gate)
         {
+            // Display first (CLEAR_BINDING / stop DisplayHost), then HID / agent.
+            StopDisplayBackend();
             StopRelay();
             try
             {
@@ -142,6 +158,22 @@ public sealed class MultiseatOrchestrator
             _enabled = false;
             _logger.LogInformation("Multiseat disabled");
             return GetStatus();
+        }
+    }
+
+    private void StopDisplayBackend()
+    {
+        try
+        {
+            _displayBackend?.Stop();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Display backend Stop failed");
+        }
+        finally
+        {
+            _displayBackend = null;
         }
     }
 

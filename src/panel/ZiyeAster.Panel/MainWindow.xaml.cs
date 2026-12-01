@@ -415,7 +415,7 @@ public partial class MainWindow : Window
         Seat2PasswordPanel.Visibility = isRdp ? Visibility.Visible : Visibility.Collapsed;
         DisplayModeHint.Text = isRdp
             ? "RDP 模式：启用后用 localhost 全屏 RDP 把座位 2 桌面钉到副屏（需已登录 zwd + 密码）。"
-            : "GPU 直输模式：显示通路待下一步实现；启用时只做键鼠隔离，不启动 RDP。";
+            : "GPU 直输：经 DisplayBind 绑定物理输出。阶段2仅控制面（IOCTL）；Present 未实现前启用会提示「显示未绑定」，键鼠隔离仍可用。";
     }
 
     private void ApplyStatus(ServiceStatus? status)

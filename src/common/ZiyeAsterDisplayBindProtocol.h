@@ -1,0 +1,82 @@
+/*++
+  DisplayBind control-plane protocol (separate from HID ZiyeAsterProtocol.h).
+  Device: \\.\ZiyeAsterDisplayBind
+--*/
+
+#pragma once
+
+#ifdef _KERNEL_MODE
+#include <ntddk.h>
+#else
+#include <windows.h>
+#include <winioctl.h>
+#endif
+
+#define ZIYEASTER_DISPLAYBIND_DEVICE_NAME_KERNEL L"\\Device\\ZiyeAsterDisplayBind"
+#define ZIYEASTER_DISPLAYBIND_SYMLINK_NAME       L"\\DosDevices\\ZiyeAsterDisplayBind"
+#define ZIYEASTER_DISPLAYBIND_USER_PATH          L"\\\\.\\ZiyeAsterDisplayBind"
+
+#define ZIYEASTER_DISPLAYBIND_VERSION_MAJOR 0
+#define ZIYEASTER_DISPLAYBIND_VERSION_MINOR 1
+
+/* Capability bits returned by GET_VERSION. */
+#define ZIYEASTER_DISPLAYBIND_CAP_CONTROL_PLANE 0x00000001u
+#define ZIYEASTER_DISPLAYBIND_CAP_PRESENT_PATH  0x00000002u /* Phase 3: real session↔Target present */
+
+#define ZIYEASTER_DISPLAYBIND_MAX_TARGETS 16
+#define ZIYEASTER_DISPLAYBIND_GDI_NAME_CHARS 64
+
+#define ZIYEASTER_DISPLAYBIND_DEVICE_TYPE 0x8372
+
+#define IOCTL_ZIYEASTER_DISPLAYBIND_GET_VERSION \
+    CTL_CODE(ZIYEASTER_DISPLAYBIND_DEVICE_TYPE, 0x800, METHOD_BUFFERED, FILE_ANY_ACCESS)
+
+#define IOCTL_ZIYEASTER_DISPLAYBIND_GET_TARGETS \
+    CTL_CODE(ZIYEASTER_DISPLAYBIND_DEVICE_TYPE, 0x801, METHOD_BUFFERED, FILE_ANY_ACCESS)
+
+#define IOCTL_ZIYEASTER_DISPLAYBIND_SET_BINDING \
+    CTL_CODE(ZIYEASTER_DISPLAYBIND_DEVICE_TYPE, 0x802, METHOD_BUFFERED, FILE_ANY_ACCESS)
+
+#define IOCTL_ZIYEASTER_DISPLAYBIND_CLEAR_BINDING \
+    CTL_CODE(ZIYEASTER_DISPLAYBIND_DEVICE_TYPE, 0x803, METHOD_BUFFERED, FILE_ANY_ACCESS)
+
+#pragma pack(push, 1)
+
+typedef struct _ZIYEASTER_DISPLAYBIND_VERSION {
+    ULONG Major;
+    ULONG Minor;
+    ULONG Capabilities; /* CAP_* bits */
+} ZIYEASTER_DISPLAYBIND_VERSION, *PZIYEASTER_DISPLAYBIND_VERSION;
+
+typedef struct _ZIYEASTER_DISPLAYBIND_TARGET {
+    ULONG TargetId;          /* stable id within this driver (0-based index for Phase 2) */
+    UCHAR Connected;         /* 1 if known connected */
+    UCHAR SeatId;            /* 0=unassigned, 1/2 when bound */
+    UCHAR Reserved[2];
+    ULONG SessionId;         /* 0 if none */
+    WCHAR GdiDeviceName[ZIYEASTER_DISPLAYBIND_GDI_NAME_CHARS]; /* e.g. \\.\DISPLAY1 */
+} ZIYEASTER_DISPLAYBIND_TARGET, *PZIYEASTER_DISPLAYBIND_TARGET;
+
+typedef struct _ZIYEASTER_DISPLAYBIND_TARGETS {
+    ULONG Count;
+    ZIYEASTER_DISPLAYBIND_TARGET Targets[ZIYEASTER_DISPLAYBIND_MAX_TARGETS];
+} ZIYEASTER_DISPLAYBIND_TARGETS, *PZIYEASTER_DISPLAYBIND_TARGETS;
+
+typedef struct _ZIYEASTER_DISPLAYBIND_SET_BINDING {
+    UCHAR Enabled; /* 1=set, 0=clear (same as CLEAR) */
+    UCHAR Reserved[3];
+    ULONG Seat1TargetId;
+    ULONG Seat2TargetId;
+    ULONG Seat1SessionId; /* optional; 0 = leave unspecified */
+    ULONG Seat2SessionId; /* required when Enabled=1 */
+    WCHAR Seat1GdiName[ZIYEASTER_DISPLAYBIND_GDI_NAME_CHARS];
+    WCHAR Seat2GdiName[ZIYEASTER_DISPLAYBIND_GDI_NAME_CHARS];
+} ZIYEASTER_DISPLAYBIND_SET_BINDING, *PZIYEASTER_DISPLAYBIND_SET_BINDING;
+
+typedef struct _ZIYEASTER_DISPLAYBIND_SET_BINDING_RESULT {
+    UCHAR PresentActive; /* 1 only when CAP_PRESENT_PATH applied binding */
+    UCHAR Reserved[3];
+    ULONG DetailNtStatus; /* optional NTSTATUS-as-ULONG for diagnostics */
+} ZIYEASTER_DISPLAYBIND_SET_BINDING_RESULT, *PZIYEASTER_DISPLAYBIND_SET_BINDING_RESULT;
+
+#pragma pack(pop)

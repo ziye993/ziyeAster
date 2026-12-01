@@ -34,6 +34,25 @@ public sealed class DeviceAssignment
     public int SeatId { get; set; } = 1;
 }
 
+public sealed class GpuDirectTargetMapEntry
+{
+    public int SeatId { get; set; }
+    public string DisplayDeviceName { get; set; } = "";
+    /// <summary>Optional stable EDID hash; empty until populated.</summary>
+    public string EdidHash { get; set; } = "";
+}
+
+public sealed class GpuDirectConfig
+{
+    /// <summary>
+    /// When true, DisplayBind failure may fall back to RDP DisplayHost.
+    /// Default false — never silently switch modes.
+    /// </summary>
+    public bool AllowFallbackToRdp { get; set; }
+
+    public List<GpuDirectTargetMapEntry> TargetMap { get; set; } = [];
+}
+
 public sealed class AppConfig
 {
     public SeatConfig Seat1 { get; set; } = new()
@@ -61,4 +80,7 @@ public sealed class AppConfig
     /// Default GpuDirect (no RDP). Select Rdp to use the kept DisplayHost path.
     /// </summary>
     public SeatDisplayMode DisplayMode { get; set; } = SeatDisplayMode.GpuDirect;
+
+    /// <summary>GpuDirect-only options (ignored in Rdp mode).</summary>
+    public GpuDirectConfig GpuDirect { get; set; } = new();
 }

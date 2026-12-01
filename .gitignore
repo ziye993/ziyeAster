@@ -1,0 +1,7 @@
+.vs/
+logs/
+*.user
+*.suo
+*.pdb
+[Bb]in/
+[Oo]bj/
